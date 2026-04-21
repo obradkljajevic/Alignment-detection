@@ -28,7 +28,7 @@ val_loader = DataLoader(val_dataset, batch_size=16, shuffle=False)
 
 # Choosing model
 
-model = models.vgg16(pretrained=True)
+model = models.resnet50(pretrained=True)
 for param in model.parameters():
     param.requires_grad = False  
 
