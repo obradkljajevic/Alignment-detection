@@ -33,14 +33,14 @@ for param in model.parameters():
     param.requires_grad = False  
 
 
-model.classifier[6] = nn.Linear(4096, 2)
+model.fc = nn.Linear(2048, 2)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 model = model.to(device)
 
 # Loss
 
 criterion = nn.CrossEntropyLoss()
-optimizer = torch.optim.Adam(model.classifier[6].parameters(), lr=0.0001)
+optimizer = torch.optim.Adam(model.fc.parameters(), lr=0.0001)
 
 # Training
 
